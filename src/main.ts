@@ -12,6 +12,21 @@ import { bootstrapApplication } from '@angular/platform-browser';
 })
 export class App {
   name = 'Angular';
+
+  greet(name: any) {
+    console.log(`Hello, ${name}! My name is ${this.name}.`);
+  }
+  
+  person = {
+    name: 'Alice'
+  };
+
+  ngOnInit(){
+    this.greet.call(this.person, 'Bob');
+    this.greet.apply(this.person, ['Mark']);
+    const a = this.greet.bind(this.person)
+    a('Maria');
+  }
 }
 
 bootstrapApplication(App);
